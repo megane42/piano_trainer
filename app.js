@@ -18,7 +18,6 @@ const App = (() => {
     mode = m;
     el('tab-chord').classList.toggle('active', m === 'chord');
     el('tab-prog').classList.toggle('active', m === 'prog');
-    el('difficulty').style.display = m === 'chord' ? 'flex' : 'none';
     reset();
   }
 
@@ -79,7 +78,7 @@ const App = (() => {
 
   // ── コード進行 聞き取り ──
   function progRound() {
-    current = Music.randomProgression();
+    current = Music.randomProgression(difficulty);
     el('chord-name').textContent = current.roman.map(() => '?').join('  →  ');
     el('detail').textContent = '';
     el('status').textContent = '🤔 進行を聞いて、ディグリーを当ててみましょう…';
