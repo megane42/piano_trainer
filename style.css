@@ -55,6 +55,58 @@ h1 {
   border-color: var(--accent);
 }
 
+/* 難易度セレクタ */
+.difficulty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.difficulty-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-right: 4px;
+}
+.diff-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid #2a3252;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+.diff-btn:hover { color: var(--text); }
+.diff-btn.active {
+  background: var(--accent-2);
+  color: #1a1f35;
+  border-color: var(--accent-2);
+  font-weight: 600;
+}
+
+/* 待ち時間スライダー */
+.delay-setting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.delay-setting input[type="range"] {
+  width: 180px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#delay-value {
+  min-width: 3.5em;
+  text-align: left;
+  color: var(--text);
+}
+
 /* 出題エリア */
 .stage {
   background: var(--panel);

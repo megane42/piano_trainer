@@ -16,8 +16,12 @@ const Music = (() => {
     'sus4': { intervals: [0, 5, 7],     label: 'サスフォー' },
   };
 
-  // 和音練習で出題するコードの種類
-  const PRACTICE_QUALITIES = ['', 'm', '7', 'm7', 'maj7', 'dim', 'sus4'];
+  // 和音練習の難易度ごとの出題プール
+  const DIFFICULTIES = {
+    easy:   ['', 'm'],                                  // メジャー/マイナートライアド
+    normal: ['', 'm', 'maj7', 'm7'],                    // + メジャー/マイナーセブンス
+    hard:   ['', 'm', '7', 'm7', 'maj7', 'dim', 'sus4'], // フルプール
+  };
 
   // ディグリー（ローマ数字）→ スケール上の位置とコードの種類
   const DEGREES = {
@@ -48,10 +52,10 @@ const Music = (() => {
   const randInt = (n) => Math.floor(Math.random() * n);
   const pick = (arr) => arr[randInt(arr.length)];
 
-  // 和音練習：ランダムなコードを1つ生成
-  function randomChord() {
+  // 和音練習：ランダムなコードを1つ生成（難易度で出題プールを切替）
+  function randomChord(difficulty = 'hard') {
     const rootIdx = randInt(12);
-    const quality = pick(PRACTICE_QUALITIES);
+    const quality = pick(DIFFICULTIES[difficulty] || DIFFICULTIES.hard);
     const rootMidi = 60 + rootIdx; // オクターブ4
     const notes = QUALITIES[quality].intervals.map((i) => rootMidi + i);
     return {

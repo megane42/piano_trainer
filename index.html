@@ -15,6 +15,19 @@
       <button id="tab-prog" class="tab">コード進行 聞き取り</button>
     </div>
 
+    <div id="difficulty" class="difficulty">
+      <span class="difficulty-label">難易度</span>
+      <button class="diff-btn" data-diff="easy">やさしい</button>
+      <button class="diff-btn active" data-diff="normal">ふつう</button>
+      <button class="diff-btn" data-diff="hard">むずかしい</button>
+    </div>
+
+    <div class="delay-setting">
+      <label for="delay">答えが出るまで</label>
+      <input id="delay" type="range" min="1" max="10" step="1" value="3" />
+      <span id="delay-value">3 秒</span>
+    </div>
+
     <div class="stage">
       <div id="progress" class="progress"></div>
       <div id="chord-name" class="chord-name"></div>

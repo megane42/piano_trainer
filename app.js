@@ -2,6 +2,8 @@
 const App = (() => {
   const TOTAL = 10;
   let mode = 'chord';
+  let difficulty = 'normal';
+  let delayMs = 3000; // 答えが出るまでの待ち時間
   let running = false;
   let round = 0;
   let current = null;
@@ -16,6 +18,7 @@ const App = (() => {
     mode = m;
     el('tab-chord').classList.toggle('active', m === 'chord');
     el('tab-prog').classList.toggle('active', m === 'prog');
+    el('difficulty').style.display = m === 'chord' ? 'flex' : 'none';
     reset();
   }
 
@@ -58,12 +61,12 @@ const App = (() => {
 
   // ── 和音練習 ──
   function chordRound() {
-    current = Music.randomChord();
+    current = Music.randomChord(difficulty);
     el('chord-name').textContent = current.name;
     el('detail').textContent = '';
     el('status').textContent = '🤔 鳴る前に、このコードの音と鍵盤を思い浮かべてみましょう…';
 
-    after(3000, () => {
+    after(delayMs, () => {
       Synth.playChord(current.notes);
       Piano.highlight(current.notes);
       el('detail').textContent =
@@ -84,7 +87,7 @@ const App = (() => {
     const total = Synth.playProgression(current.chords);
     el('replay').style.display = 'inline-block';
 
-    after(total * 1000 + 2500, () => {
+    after(total * 1000 + delayMs, () => {
       el('chord-name').textContent = current.roman.join('  →  ');
       el('detail').textContent =
         `Key: ${current.keyName}   |   ` + current.chords.map((c) => c.name).join('  →  ');
@@ -127,8 +130,26 @@ const App = (() => {
     el('start').addEventListener('click', start);
     el('replay').addEventListener('click', replay);
     el('next').addEventListener('click', nextRound);
+    // 右矢印キーでも次へ（「次へ」ボタン表示中のみ）
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && el('next').style.display !== 'none') {
+        e.preventDefault();
+        nextRound();
+      }
+    });
     el('tab-chord').addEventListener('click', () => setMode('chord'));
     el('tab-prog').addEventListener('click', () => setMode('prog'));
+    el('delay').addEventListener('input', (e) => {
+      delayMs = Number(e.target.value) * 1000;
+      el('delay-value').textContent = e.target.value + ' 秒';
+    });
+    document.querySelectorAll('.diff-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        difficulty = b.dataset.diff;
+        document.querySelectorAll('.diff-btn').forEach((x) =>
+          x.classList.toggle('active', x === b));
+      });
+    });
     reset();
   }
 
