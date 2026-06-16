@@ -1,0 +1,160 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1220;
+  --panel: #1a1f35;
+  --accent: #4f8cff;
+  --accent-2: #ffb74f;
+  --text: #e8ecf5;
+  --muted: #9aa3bd;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background: radial-gradient(circle at 50% -10%, #1c2444, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 880px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* タブ */
+.tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.tab {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid #2a3252;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* 出題エリア */
+.stage {
+  background: var(--panel);
+  border: 1px solid #2a3252;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 24px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.progress {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+.chord-name {
+  font-size: 3rem;
+  font-weight: 700;
+  min-height: 3.4rem;
+  color: var(--accent-2);
+}
+.detail {
+  font-size: 1.1rem;
+  color: var(--text);
+  min-height: 1.4rem;
+}
+.status {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 鍵盤 */
+.piano {
+  position: relative;
+  height: 180px;
+  margin: 0 auto 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  user-select: none;
+}
+.key {
+  position: absolute;
+  top: 0;
+  border: 1px solid #0a0d18;
+}
+.key.white {
+  height: 100%;
+  background: linear-gradient(#fff, #e6e9f0);
+  border-radius: 0 0 5px 5px;
+  z-index: 1;
+}
+.key.black {
+  height: 62%;
+  background: linear-gradient(#2a2f45, #11141f);
+  border-radius: 0 0 4px 4px;
+  z-index: 2;
+}
+.key.white.active {
+  background: linear-gradient(#8fb6ff, var(--accent));
+}
+.key.black.active {
+  background: linear-gradient(#3f6fd0, #24468f);
+}
+.key-label {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.62rem;
+  color: #8b93a8;
+  pointer-events: none;
+}
+.key.white.active .key-label { color: #fff; }
+
+/* コントロール */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #2a3252;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn.primary:hover { background: #6b9dff; }

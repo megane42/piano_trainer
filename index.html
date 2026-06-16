@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano Trainer — 和音 & コード進行の練習</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>🎹 Piano Trainer</h1>
+
+    <div class="tabs">
+      <button id="tab-chord" class="tab active">和音練習</button>
+      <button id="tab-prog" class="tab">コード進行 聞き取り</button>
+    </div>
+
+    <div class="stage">
+      <div id="progress" class="progress"></div>
+      <div id="chord-name" class="chord-name"></div>
+      <div id="detail" class="detail"></div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div id="piano" class="piano"></div>
+
+    <div class="controls">
+      <button id="start" class="btn primary">スタート</button>
+      <button id="replay" class="btn">もう一度聞く 🔁</button>
+      <button id="next" class="btn primary">次へ ▶</button>
+    </div>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="audio.js"></script>
+  <script src="piano.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
