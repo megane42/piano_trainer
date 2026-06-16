@@ -54,6 +54,11 @@ h1 {
   color: #fff;
   border-color: var(--accent);
 }
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.tab:disabled:hover { color: var(--muted); }
 
 /* 難易度セレクタ */
 .difficulty {

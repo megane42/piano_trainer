@@ -13,6 +13,12 @@ const App = (() => {
   const after = (ms, fn) => timers.push(setTimeout(fn, ms));
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
+  // 練習中はモード変更ボタンを無効化
+  function setTabsDisabled(disabled) {
+    el('tab-chord').disabled = disabled;
+    el('tab-prog').disabled = disabled;
+  }
+
   function setMode(m) {
     if (running) return; // 練習中は切り替えない
     mode = m;
@@ -26,6 +32,7 @@ const App = (() => {
     running = false;
     round = 0;
     current = null;
+    setTabsDisabled(false);
     Piano.clear();
     el('chord-name').textContent = '';
     el('detail').textContent = '';
@@ -43,6 +50,7 @@ const App = (() => {
     if (running) { reset(); return; } // 「ストップ」として機能
     running = true;
     round = 0;
+    setTabsDisabled(true);
     el('start').textContent = 'ストップ';
     nextRound();
   }
@@ -114,6 +122,7 @@ const App = (() => {
 
   function finish() {
     running = false;
+    setTabsDisabled(false);
     el('chord-name').textContent = 'お疲れさまでした！';
     el('detail').textContent = `${TOTAL}問完了 🎉`;
     el('status').textContent = 'もう一度挑戦するにはスタートを押してください。';
